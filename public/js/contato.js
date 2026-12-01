@@ -21,6 +21,17 @@ async function carregarOpcoes() {
   }
 }
 
+// Máscara do telefone: aceita só números (no máximo 11: DDD + 9 dígitos)
+// e formata enquanto a pessoa digita: (27) 99999-9999 ou (27) 3333-4444
+form.telefone.addEventListener('input', () => {
+  const d = form.telefone.value.replace(/\D/g, '').slice(0, 11);
+  const meio = d.length === 11 ? 7 : 6; // celular tem 5 dígitos antes do hífen; fixo, 4
+  form.telefone.value =
+    d.length > meio ? `(${d.slice(0, 2)}) ${d.slice(2, meio)}-${d.slice(meio)}` :
+    d.length > 2    ? `(${d.slice(0, 2)}) ${d.slice(2)}` :
+    d.length        ? `(${d}` : '';
+});
+
 function mostrarRetorno(tipo, conteudoHTML) {
   retorno.className = 'retorno ' + tipo;
   retorno.innerHTML = conteudoHTML;

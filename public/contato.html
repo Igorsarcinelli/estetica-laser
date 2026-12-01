@@ -40,7 +40,7 @@
 
         <div class="campo">
           <label for="telefone">Telefone (com DDD)</label>
-          <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(27) 99999-9999" required>
+          <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="numeric" placeholder="(27) 99999-9999" required maxlength="15" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="DDD + número, por exemplo (27) 99999-9999">
         </div>
 
         <div class="campo">

@@ -1,0 +1,16 @@
+{
+  "name": "estetica-laser",
+  "version": "1.0.0",
+  "description": "Site institucional da Estética & Laser — Trabalho de Programação para Internet (Multivix 2026/2)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "banco": "node ver-banco.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

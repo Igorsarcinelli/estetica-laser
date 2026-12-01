@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sem "user-scalable=no": o zoom fica liberado (era um dos problemas do Keepo) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- title, description, Open Graph e JSON-LD: gerados pelo servidor (função seo em server.js) -->
+  <!--SEO-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a class="marca" href="/">Estética <span>&amp;</span> Laser</a>
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="/" aria-current="page">Início</a></li>
+          <li><a href="/procedimentos.html">Procedimentos</a></li>
+          <li><a href="/unidades.html">Unidades</a></li>
+          <li><a href="/contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="container">
+        <h1 id="titulo-hero">Cuidado com a sua pele, perto de você</h1>
+        <p>Depilação a laser, rejuvenescimento, peeling, clareamento e remoção de pigmentos, com avaliação individual e acompanhamento profissional.</p>
+        <p>
+          <a class="botao botao-whatsapp" href="https://wa.me/5527997317981" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="botao" href="/unidades.html">Ver unidades</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="titulo-procedimentos">
+      <div class="titulo-secao">
+        <h2 id="titulo-procedimentos">Procedimentos</h2>
+        <a href="/procedimentos.html">Ver todos</a>
+      </div>
+      <!-- Os cards abaixo são montados pelo JavaScript com os dados de /api/procedimentos -->
+      <ul class="grade" id="lista-procedimentos" data-limite="3">
+        <li class="carregando">Carregando procedimentos…</li>
+      </ul>
+    </section>
+
+    <section class="container" aria-labelledby="titulo-como">
+      <h2 id="titulo-como">Como funciona o atendimento</h2>
+      <ol>
+        <li>Escolha a unidade mais perto de você.</li>
+        <li>Agende uma avaliação pelo WhatsApp ou pelo formulário de contato.</li>
+        <li>Na avaliação, a profissional define o protocolo ideal para a sua pele.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>&copy; 2026 Estética &amp; Laser · Unidades em Aracruz, Serra, Linhares, São Mateus e Mantena</p>
+      <p>Protótipo acadêmico — Programação para Internet, Multivix Vitória</p>
+    </div>
+  </footer>
+
+  <script src="/js/util.js"></script>
+  <script src="/js/procedimentos.js"></script>
+</body>
+</html>

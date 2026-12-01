@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sem "user-scalable=no": o zoom fica liberado (era um dos problemas do Keepo) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- title, description, Open Graph e JSON-LD: gerados pelo servidor (função seo em server.js) -->
+  <!--SEO-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a class="marca" href="/">Estética <span>&amp;</span> Laser</a>
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/procedimentos.html">Procedimentos</a></li>
+          <li><a href="/unidades.html" aria-current="page">Unidades</a></li>
+          <li><a href="/contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="container" aria-labelledby="titulo-pagina">
+      <h1 id="titulo-pagina">Unidades</h1>
+      <p class="lead">Encontre a unidade mais perto de você e fale direto com a recepção pelo WhatsApp.</p>
+
+      <form class="filtro" id="form-filtro">
+        <label for="filtro-cidade">Filtrar por cidade:</label>
+        <select id="filtro-cidade" name="cidade">
+          <option value="">Todas as cidades</option>
+        </select>
+      </form>
+
+      <!-- Montado pelo JavaScript a partir de /api/unidades -->
+      <ul class="grade" id="lista-unidades" data-nivel="h2">
+        <li class="carregando">Carregando unidades…</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>&copy; 2026 Estética &amp; Laser · Unidades em Aracruz, Serra, Linhares, São Mateus e Mantena</p>
+      <p>Protótipo acadêmico — Programação para Internet, Multivix Vitória</p>
+    </div>
+  </footer>
+
+  <script src="/js/util.js"></script>
+  <script src="/js/unidades.js"></script>
+</body>
+</html>

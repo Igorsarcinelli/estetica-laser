@@ -1,0 +1,42 @@
+[
+  {
+    "cidade": "Aracruz",
+    "uf": "ES",
+    "endereco": "Endereço a confirmar com a unidade",
+    "horario": "Seg a sex, 8h às 18h · Sáb, 8h às 12h",
+    "horarioSchema": "Mo-Fr 08:00-18:00; Sa 08:00-12:00",
+    "whatsapp": "5527997570313"
+  },
+  {
+    "cidade": "Serra",
+    "uf": "ES",
+    "endereco": "Endereço a confirmar com a unidade",
+    "horario": "Seg a sex, 8h às 18h · Sáb, 8h às 12h",
+    "horarioSchema": "Mo-Fr 08:00-18:00; Sa 08:00-12:00",
+    "whatsapp": "5527995000390"
+  },
+  {
+    "cidade": "Linhares",
+    "uf": "ES",
+    "endereco": "Endereço a confirmar com a unidade",
+    "horario": "Seg a sex, 8h às 18h · Sáb, 8h às 12h",
+    "horarioSchema": "Mo-Fr 08:00-18:00; Sa 08:00-12:00",
+    "whatsapp": "5527997586707"
+  },
+  {
+    "cidade": "São Mateus",
+    "uf": "ES",
+    "endereco": "Endereço a confirmar com a unidade",
+    "horario": "Seg a sex, 8h às 18h · Sáb, 8h às 12h",
+    "horarioSchema": "Mo-Fr 08:00-18:00; Sa 08:00-12:00",
+    "whatsapp": "5527997752125"
+  },
+  {
+    "cidade": "Mantena",
+    "uf": "MG",
+    "endereco": "Endereço a confirmar com a unidade",
+    "horario": "Seg a sex, 8h às 18h · Sáb, 8h às 12h",
+    "horarioSchema": "Mo-Fr 08:00-18:00; Sa 08:00-12:00",
+    "whatsapp": "5527996675870"
+  }
+]

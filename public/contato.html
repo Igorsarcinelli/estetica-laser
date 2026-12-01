@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sem "user-scalable=no": o zoom fica liberado (era um dos problemas do Keepo) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- title, description, Open Graph e JSON-LD: gerados pelo servidor (função seo em server.js) -->
+  <!--SEO-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a class="marca" href="/">Estética <span>&amp;</span> Laser</a>
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/procedimentos.html">Procedimentos</a></li>
+          <li><a href="/unidades.html">Unidades</a></li>
+          <li><a href="/contato.html" aria-current="page">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="container" aria-labelledby="titulo-pagina">
+      <h1 id="titulo-pagina">Contato</h1>
+      <p class="lead">Deixe sua mensagem e a unidade escolhida retorna o contato. Se preferir, fale direto pelo WhatsApp na página de <a href="/unidades.html">unidades</a>.</p>
+
+      <!-- O envio é feito pelo JavaScript (fetch POST /api/contato); "novalidate" deixa a validação a cargo do nosso código -->
+      <form class="formulario" id="form-contato" novalidate>
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" required minlength="3">
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone (com DDD)</label>
+          <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(27) 99999-9999" required>
+        </div>
+
+        <div class="campo">
+          <label for="unidade">Unidade</label>
+          <!-- As opções vêm de /api/unidades -->
+          <select id="unidade" name="unidade" required>
+            <option value="">Escolha uma unidade</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+        </div>
+
+        <div class="consentimento">
+          <input type="checkbox" id="consentimento" name="consentimento" required>
+          <label for="consentimento">Autorizo a Estética &amp; Laser a usar meu nome e telefone apenas para responder a este contato, conforme a LGPD (Lei 13.709/2018).</label>
+        </div>
+
+        <div class="retorno" id="retorno" role="status" aria-live="polite"></div>
+
+        <p><button class="botao" type="submit">Enviar mensagem</button></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>&copy; 2026 Estética &amp; Laser · Unidades em Aracruz, Serra, Linhares, São Mateus e Mantena</p>
+      <p>Protótipo acadêmico — Programação para Internet, Multivix Vitória</p>
+    </div>
+  </footer>
+
+  <script src="/js/util.js"></script>
+  <script src="/js/contato.js"></script>
+</body>
+</html>

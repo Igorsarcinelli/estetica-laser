@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "depilacao-a-laser",
+    "nome": "Depilação a laser",
+    "resumo": "Redução duradoura dos pelos com laser.",
+    "descricao": "O laser atinge a raiz do pelo e reduz seu crescimento de forma progressiva. O resultado é uma pele mais lisa, sem as irritações da lâmina e da cera.",
+    "indicacoes": ["Pelos encravados ou foliculite", "Quem quer abandonar lâmina e cera", "Rosto, axilas, virilha, pernas e outras áreas"],
+    "duracao": "15 a 60 minutos, conforme a área",
+    "sessoes": "Em média 8 a 10, com intervalo de 30 a 45 dias"
+  },
+  {
+    "slug": "rejuvenescimento",
+    "nome": "Rejuvenescimento",
+    "resumo": "Estímulo de colágeno para uma pele mais firme e uniforme.",
+    "descricao": "Protocolos que estimulam a produção de colágeno e melhoram a textura, a firmeza e o viço da pele.",
+    "indicacoes": ["Linhas finas e rugas iniciais", "Perda de firmeza", "Pele opaca ou com textura irregular"],
+    "duracao": "40 a 60 minutos",
+    "sessoes": "3 a 6, definidas na avaliação"
+  },
+  {
+    "slug": "peeling",
+    "nome": "Peeling",
+    "resumo": "Renovação da camada superficial da pele.",
+    "descricao": "Aplicação controlada de ativos que removem as células mortas e estimulam a renovação da pele.",
+    "indicacoes": ["Manchas leves", "Marcas de acne", "Poros dilatados e oleosidade"],
+    "duracao": "30 a 45 minutos",
+    "sessoes": "4 a 6, com intervalo de 15 a 30 dias"
+  },
+  {
+    "slug": "clareamento",
+    "nome": "Clareamento",
+    "resumo": "Uniformização do tom da pele em áreas escurecidas.",
+    "descricao": "Tratamentos para clarear regiões com hiperpigmentação, como axilas, virilha e rosto.",
+    "indicacoes": ["Axilas e virilha escurecidas", "Manchas causadas pelo sol", "Tom de pele irregular"],
+    "duracao": "30 a 50 minutos",
+    "sessoes": "4 a 8, conforme a resposta da pele"
+  },
+  {
+    "slug": "remocao-de-pigmentos",
+    "nome": "Remoção de pigmentos",
+    "resumo": "Remoção de tatuagens e micropigmentação com laser.",
+    "descricao": "O laser fragmenta o pigmento em partículas pequenas, que o organismo elimina aos poucos ao longo das sessões.",
+    "indicacoes": ["Tatuagens", "Micropigmentação de sobrancelhas", "Correção de pigmentação antiga"],
+    "duracao": "10 a 40 minutos",
+    "sessoes": "Varia com a cor e a profundidade do pigmento"
+  }
+]

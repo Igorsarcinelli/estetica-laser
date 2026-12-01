@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sem "user-scalable=no": o zoom fica liberado (era um dos problemas do Keepo) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- title, description, Open Graph e JSON-LD: gerados pelo servidor (função seo em server.js) -->
+  <!--SEO-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a class="marca" href="/">Estética <span>&amp;</span> Laser</a>
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/procedimentos.html" aria-current="page">Procedimentos</a></li>
+          <li><a href="/unidades.html">Unidades</a></li>
+          <li><a href="/contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="container" aria-labelledby="titulo-pagina">
+      <h1 id="titulo-pagina">Procedimentos</h1>
+      <p class="lead">Clique em um procedimento para ver para quem ele é indicado, quanto tempo dura a sessão e quantas sessões costumam ser necessárias.</p>
+      <!-- Montado pelo JavaScript a partir de /api/procedimentos -->
+      <ul class="grade" id="lista-procedimentos" data-nivel="h2">
+        <li class="carregando">Carregando procedimentos…</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>&copy; 2026 Estética &amp; Laser · Unidades em Aracruz, Serra, Linhares, São Mateus e Mantena</p>
+      <p>Protótipo acadêmico — Programação para Internet, Multivix Vitória</p>
+    </div>
+  </footer>
+
+  <script src="/js/util.js"></script>
+  <script src="/js/procedimentos.js"></script>
+</body>
+</html>

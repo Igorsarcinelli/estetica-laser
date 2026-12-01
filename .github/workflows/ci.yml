@@ -1,0 +1,20 @@
+# Integração contínua: a cada push ou pull request no GitHub,
+# uma máquina limpa instala o projeto e roda os testes automatizados.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4          # baixa o código do repositório
+      - uses: actions/setup-node@v4        # instala o Node na versão exigida
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci                        # instala as dependências exatas do package-lock.json
+      - run: npm audit --audit-level=high  # falha se houver vulnerabilidade alta nas dependências
+      - run: npm test                      # roda test/site.test.js

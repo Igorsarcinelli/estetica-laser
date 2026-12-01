@@ -10,6 +10,7 @@
 // =============================================================
 
 const express = require('express');
+const crypto = require('crypto');
 const fs = require('fs/promises');
 const path = require('path');
 const { db, inserirProcedimento } = require('./db');
@@ -18,8 +19,37 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const SITE = 'Estética & Laser';
 
+app.set('trust proxy', 1); // publicado atrás de proxy HTTPS (Render): req.protocol passa a ser "https"
 app.use(express.json());                         // corpo em JSON (formulário de contato via fetch)
 app.use(express.urlencoded({ extended: false })); // corpo de <form method="post"> (painel /admin)
+
+// -------------------------------------------------------------
+// SEGURANÇA (Checkpoint Final)
+// 1. Nenhum POST vindo de OUTRO site é aceito (proteção contra CSRF):
+//    o navegador informa a origem no cabeçalho Sec-Fetch-Site.
+// 2. O painel /admin exige usuário e senha (autenticação HTTP Basic,
+//    nativa do navegador). A senha vem da variável de ambiente ADMIN_SENHA;
+//    se ela não existir, o servidor sorteia uma e mostra no terminal.
+// -------------------------------------------------------------
+app.use((req, res, next) => {
+  if (req.method === 'POST' && req.get('sec-fetch-site') === 'cross-site') {
+    return res.status(403).json({ ok: false, erros: ['Requisição de outro site recusada.'] });
+  }
+  next();
+});
+
+const SENHA_ADMIN = process.env.ADMIN_SENHA || crypto.randomBytes(9).toString('base64url');
+// compara os hashes (mesmo tamanho) com timingSafeEqual: o tempo de resposta não revela a senha
+const hash = (texto) => crypto.createHash('sha256').update(texto).digest();
+
+function exigirLogin(req, res, next) {
+  const [tipo, credencial = ''] = (req.get('authorization') || '').split(' ');
+  const recebido = tipo === 'Basic' ? Buffer.from(credencial, 'base64').toString('utf-8') : '';
+  if (crypto.timingSafeEqual(hash(recebido), hash(`admin:${SENHA_ADMIN}`))) return next();
+  res.set('WWW-Authenticate', 'Basic realm="Painel da clinica", charset="UTF-8"')
+    .status(401).send('Acesso restrito à equipe da clínica.');
+}
+app.use('/admin', exigirLogin); // vale para GET /admin e para todos os POST /admin/...
 
 // -------------------------------------------------------------
 // CONSULTAS AO BANCO
@@ -201,11 +231,11 @@ app.post('/api/contato', (req, res) => {
 
   // A validação é feita também no servidor: não dá para confiar só no navegador
   const erros = [];
-  if (typeof nome !== 'string' || nome.trim().length < 3) erros.push('Informe seu nome completo.');
-  if (typeof telefone !== 'string' || telefone.replace(/\D/g, '').length < 10) erros.push('Informe um telefone com DDD.');
+  if (typeof nome !== 'string' || nome.trim().length < 3 || nome.length > 100) erros.push('Informe seu nome completo (até 100 caracteres).');
+  if (typeof telefone !== 'string' || !/^\d{10,11}$/.test(telefone.replace(/\D/g, ''))) erros.push('Informe um telefone com DDD.');
   const unidadeEncontrada = typeof unidade === 'string' ? sql.unidadeId.get(unidade) : undefined;
   if (!unidadeEncontrada) erros.push('Escolha uma unidade.');
-  if (typeof mensagem !== 'string' || mensagem.trim().length < 5) erros.push('Escreva sua mensagem.');
+  if (typeof mensagem !== 'string' || mensagem.trim().length < 5 || mensagem.length > 1000) erros.push('Escreva sua mensagem (até 1000 caracteres).');
   if (consentimento !== true) erros.push('É preciso autorizar o uso dos dados (LGPD).');
 
   if (erros.length > 0) {
@@ -291,7 +321,7 @@ app.get('/procedimentos/:slug', (req, res) => {
 // -------------------------------------------------------------
 // PAINEL /admin — mostra o que está gravado no banco e permite
 // excluir mensagens e cadastrar procedimentos (escrita pela aplicação)
-// ponytail: sem login no protótipo; em produção o painel precisa de autenticação
+// Protegido por exigirLogin (ver SEGURANÇA, no topo)
 // -------------------------------------------------------------
 app.get('/admin', (req, res) => res.send(painel(req)));
 
@@ -404,6 +434,15 @@ app.use((err, req, res, next) => {
   res.status(500).json({ ok: false, erros: ['Erro interno no servidor.'] });
 });
 
-app.listen(PORT, () => {
-  console.log(`Servidor rodando em http://localhost:${PORT}`);
-});
+// Exporta o app para os testes automatizados (test/site.test.js).
+// O servidor só "escuta" a porta quando o arquivo é executado com npm start.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
+    console.log(process.env.ADMIN_SENHA
+      ? 'Painel /admin: usuário admin, senha definida em ADMIN_SENHA.'
+      : `Painel /admin: usuário admin, senha ${SENHA_ADMIN} (sorteada nesta execução; defina ADMIN_SENHA para fixar).`);
+  });
+}
+
+module.exports = app;

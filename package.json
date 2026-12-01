@@ -4,8 +4,11 @@
   "description": "Site institucional da Estética & Laser — Trabalho de Programação para Internet (Multivix 2026/2)",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "banco": "node ver-banco.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "test": "node --test",
+    "banco": "node ver-banco.js",
+    "banco:zerar": "node -e \"require('fs').rmSync('data/clinica.db', { force: true }); console.log('Banco apagado. Ele é recriado no próximo npm start.')\""
   },
   "dependencies": {
     "express": "^5.1.0"

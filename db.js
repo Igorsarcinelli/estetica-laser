@@ -9,7 +9,8 @@ const { DatabaseSync } = require('node:sqlite');
 const path = require('path');
 const fs = require('fs');
 
-const db = new DatabaseSync(path.join(__dirname, 'data', 'clinica.db'));
+// DB_ARQUIVO=:memory: nos testes automatizados (banco só na memória, apagado ao terminar)
+const db = new DatabaseSync(process.env.DB_ARQUIVO || path.join(__dirname, 'data', 'clinica.db'));
 db.exec('PRAGMA foreign_keys = ON'); // faz o SQLite respeitar as chaves estrangeiras
 
 db.exec(`
